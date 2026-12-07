@@ -1,0 +1,348 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scribly | AI Handwriting Recognition</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">✎</div>
+            <h2>Scribly</h2>
+            <p>AI Handwriting Recognition</p>
+        </div>
+
+        <nav>
+            <a class="active" href="#">⌂ &nbsp; Home</a>
+            <a href="#about">ⓘ &nbsp; About</a>
+            <a href="#how-it-works">✧ &nbsp; How It Works</a>
+            <a href="#history">◷ &nbsp; History</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Write.</p>
+            <p>Recognize.</p>
+            <p>Explore AI.</p>
+            <span>✦ Intelligence in every stroke.</span>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <!-- HOME HEADER -->
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">WELCOME TO SCRIBLY</span>
+                <h1>Turn Your Handwriting<br>
+                    into <span>Smart Predictions.</span>
+                </h1>
+                <p>Recognize handwritten digits and alphabets using AI.</p>
+            </div>
+
+            <div class="theme-mark">✦</div>
+        </header>
+
+        <!-- DRAWING WORKSPACE -->
+        <section class="workspace">
+
+            <div class="drawing-card">
+
+                <div class="tools">
+                    <button class="tool active" id="drawMode">✎ Draw</button>
+
+                    <label class="tool upload-label">
+                        ⇧ Upload Image
+                        <input type="file" id="imageUpload" accept="image/*" hidden>
+                    </label>
+
+                    <select id="recognitionMode" class="tool mode-select">
+                        <option value="both">Digits & Alphabets</option>
+                        <option value="digits">Digits Only</option>
+                        <option value="letters">Alphabets Only</option>
+                    </select>
+                </div>
+
+                <div class="pen-settings">
+                    <span class="pen-label">✎ Pen Colour</span>
+
+                    <div class="color-palette">
+
+                        <button type="button" class="color-option active"
+                            data-color="#222222"
+                            style="--pen-color:#222222"
+                            title="Black" aria-label="Black"></button>
+
+                        <button type="button" class="color-option"
+                            data-color="#702F42"
+                            style="--pen-color:#702F42"
+                            title="Burgundy" aria-label="Burgundy"></button>
+
+                        <button type="button" class="color-option"
+                            data-color="#D47C91"
+                            style="--pen-color:#D47C91"
+                            title="Rose Pink" aria-label="Rose Pink"></button>
+
+                        <button type="button" class="color-option"
+                            data-color="#8056B5"
+                            style="--pen-color:#8056B5"
+                            title="Purple" aria-label="Purple"></button>
+
+                        <button type="button" class="color-option"
+                            data-color="#315CB8"
+                            style="--pen-color:#315CB8"
+                            title="Royal Blue" aria-label="Royal Blue"></button>
+
+                        <button type="button" class="color-option"
+                            data-color="#168C91"
+                            style="--pen-color:#168C91"
+                            title="Teal" aria-label="Teal"></button>
+
+                        <button type="button" class="color-option"
+                            data-color="#43845A"
+                            style="--pen-color:#43845A"
+                            title="Green" aria-label="Green"></button>
+
+                        <button type="button" class="color-option"
+                            data-color="#E58A42"
+                            style="--pen-color:#E58A42"
+                            title="Orange" aria-label="Orange"></button>
+
+                    </div>
+
+                    <span id="selectedColorName">Black</span>
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="drawingCanvas" width="900" height="430"></canvas>
+                    <span id="canvasPlaceholder">Write a character here...</span>
+                </div>
+
+                <div class="canvas-actions">
+                    <button class="secondary-btn" id="clearBtn">⌫ Clear</button>
+                    <button class="primary-btn" id="predictBtn">✧ Predict Character</button>
+                    <button class="secondary-btn" id="resetBtn">↺ Reset</button>
+                </div>
+
+                <p class="hint">Tip: Write one character clearly inside the drawing area.</p>
+
+            </div>
+
+            <!-- PREDICTION RESULT -->
+            <div class="result-card">
+
+                <div class="result-header">✦ &nbsp; Prediction Result</div>
+
+                <div class="result-content">
+                    <div class="prediction-box" id="prediction">?</div>
+
+                    <div class="confidence" id="confidence">
+                        Waiting for input
+                    </div>
+
+                    <div class="result-message" id="resultMessage">
+                        <span>💡</span>
+                        Your prediction will appear here.
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- HISTORY AND SUPPORTED CHARACTERS -->
+        <section class="bottom-section">
+
+            <div class="history-card" id="history">
+                <div class="section-heading">
+                    <h2>◷ Recognition History</h2>
+                    <button id="clearHistory">Clear History</button>
+                </div>
+
+                <div class="history-list" id="historyList">
+                    <p class="empty-history">Your recognized characters will appear here.</p>
+                </div>
+            </div>
+
+            <div class="support-card">
+                <h2>✦ Supported Characters</h2>
+                <p>✓ &nbsp; Digits: 0–9</p>
+                <p>✓ &nbsp; Alphabets: A–Z</p>
+                <p>✧ &nbsp; Words & Sentences</p>
+                <span>Coming soon</span>
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="info-section" id="about">
+
+            <div class="info-heading">
+                <span class="eyebrow">DISCOVER SCRIBLY</span>
+                <h2>About Scribly</h2>
+
+                <p>
+                    Scribly is an AI-powered handwritten character recognition
+                    application designed to transform handwritten digits and
+                    uppercase alphabets into digital predictions.
+                </p>
+
+                <p>
+                    By combining image preprocessing and trained machine
+                    learning models, Scribly analyses handwritten strokes
+                    and identifies the most likely character with a
+                    confidence score.
+                </p>
+            </div>
+
+            <div class="info-features">
+
+                <div class="info-card">
+                    <div class="info-icon">✎</div>
+                    <h3>Smart Recognition</h3>
+                    <p>
+                        Recognizes handwritten digits and uppercase
+                        alphabets using trained AI models.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">✧</div>
+                    <h3>AI Powered</h3>
+                    <p>
+                        Uses deep learning and image processing to
+                        analyse handwritten characters.
+                    </p>
+                </div>
+
+                <div class="info-card">
+                    <div class="info-icon">♡</div>
+                    <h3>Easy to Use</h3>
+                    <p>
+                        Provides a simple drawing area, colourful pens,
+                        image uploads and saved predictions.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOW IT WORKS SECTION -->
+        <section class="info-section" id="how-it-works">
+
+            <div class="info-heading">
+                <span class="eyebrow">THE TECHNOLOGY</span>
+                <h2>How It Works</h2>
+
+                <p>
+                    Scribly follows a simple AI workflow to convert
+                    handwritten input into a digital character.
+                </p>
+            </div>
+
+            <div class="steps-container">
+
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon">✎</div>
+                    <h3>Input Character</h3>
+                    <p>
+                        Write a digit or uppercase alphabet on the
+                        drawing canvas, or upload an image.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon">▧</div>
+                    <h3>Image Preprocessing</h3>
+                    <p>
+                        The input is cropped, resized and converted
+                        into image data suitable for recognition.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon">⚙</div>
+                    <h3>AI Model Processing</h3>
+                    <p>
+                        TensorFlow.js processes digit recognition,
+                        while ONNX Runtime processes alphabet recognition.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon">✧</div>
+                    <h3>Character Prediction</h3>
+                    <p>
+                        The trained model predicts the character
+                        and provides a confidence score.
+                    </p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">05</div>
+                    <div class="step-icon">◷</div>
+                    <h3>Save Results</h3>
+                    <p>
+                        The prediction, confidence score and timestamp
+                        are saved in recognition history.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- TECHNOLOGIES USED -->
+            <div class="technology-card">
+                <h3>Technologies Behind Scribly</h3>
+
+                <div class="technology-list">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                    <span>TensorFlow.js</span>
+                    <span>ONNX Runtime</span>
+                    <span>CNN</span>
+                    <span>Machine Learning</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>Made with care by Scribly · Intelligence in Every Stroke.</p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- TENSORFLOW.JS LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+
+<!-- ONNX RUNTIME -->
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+
+<!-- SCRIBLY JAVASCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
